@@ -28,7 +28,7 @@ The horizontal axis indexes the H setting. The CX strength increases five times 
 
 ## Grover compilation at four optimization levels
 
-**Level 1 produced the fewest operations.** Levels 1 through 3 tied on depth and CX count. For this two-qubit search marking 11, raising the level from 1 to 2 added one operation.
+**Level 1 produced the fewest operations in the recorded Windows run.** Levels 1 through 3 tied on depth and CX count. For this two-qubit search marking 11, raising the level from 1 to 2 added one operation.
 
 [Compare compilation levels](transpilation_metrics.py) · [Original circuit](figures/transpilation_original_circuit.png) · [Level 2 circuit](figures/transpilation_compiled_circuit.png)
 
@@ -41,7 +41,7 @@ The horizontal axis indexes the H setting. The CX strength increases five times 
 
 [![Operations fall from 38 to 17, 18 and 18. Depth falls from 26 to 12 and CX count stays at two.](figures/transpilation_metrics.png)](figures/transpilation_metrics.png)
 
-The transpiler uses the same gate basis (`rz`, `sx`, `x`, `cx`) and seed (2026) at every level. The operation total includes two measurements and excludes the barrier. Depth counts sequential layers. Neither metric measures hardware runtime or fidelity. Other circuits, targets and compiler versions can give different rankings.
+The transpiler uses the same gate basis (`rz`, `sx`, `x`, `cx`) and seed (2026) at every level. The operation total includes two measurements and excludes the barrier. Depth counts sequential layers. Neither metric measures hardware runtime or fidelity. The same pinned example produced 20 operations at level 2 on a Linux runner, compared with 18 on Windows. The tests check the probability of measuring 11 at every level, along with depth and gate-count checks.
 
 ## Run the examples
 

@@ -5,6 +5,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 from qiskit import QuantumCircuit, transpile
+from qiskit.quantum_info import Statevector
 
 # Imports Qiskit's Grover operator constructor
 from qiskit.circuit.library import grover_operator
@@ -54,6 +55,9 @@ def main():
             seed_transpiler=transpiler_seed,
         )
         compiled_circuits[level] = compiled
+        # Check the actual search result even if the compiler chooses different gates.
+        state = Statevector.from_instruction(compiled.remove_final_measurements(inplace=False))
+        print(f"Marked state probability: {state.probabilities()[3]:.12f}")
 
         depth = compiled.depth()  # Calculates the circuit's longest dependency path
         # Calculates the total number of non-directive operations
